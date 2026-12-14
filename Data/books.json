@@ -1,0 +1,42 @@
+[
+  {
+    "Id": 1,
+    "Title": "C# 13 and .NET 9 Modern Cross-Platform Development",
+    "Author": "Mark J. Price",
+    "Genre": 0,
+    "Status": 1,
+    "Rating": 5,
+    "Notes": "Great reference for .NET 9 and ASP.NET Core MVC.",
+    "AddedOn": "2026-12-01T10:00:00"
+  },
+  {
+    "Id": 2,
+    "Title": "Clean Code",
+    "Author": "Robert C. Martin",
+    "Genre": 0,
+    "Status": 2,
+    "Rating": 5,
+    "Notes": "Must-read for writing readable methods and classes.",
+    "AddedOn": "2026-11-25T14:30:00"
+  },
+  {
+    "Id": 3,
+    "Title": "Atomic Habits",
+    "Author": "James Clear",
+    "Genre": 2,
+    "Status": 0,
+    "Rating": 0,
+    "Notes": "Recommended for building daily coding habits.",
+    "AddedOn": "2026-12-02T09:15:00"
+  },
+  {
+    "Id": 4,
+    "Title": "Project Hail Mary",
+    "Author": "Andy Weir",
+    "Genre": 1,
+    "Status": 2,
+    "Rating": 4,
+    "Notes": "Fun science-based problem solving story.",
+    "AddedOn": "2026-11-18T18:45:00"
+  }
+]

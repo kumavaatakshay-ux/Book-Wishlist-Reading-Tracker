@@ -1,0 +1,57 @@
+@model BookWishlistMVC.Models.Book
+
+<div class="card h-100 shadow-sm border-0">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center pt-3 border-0">
+        <span class="badge @Model.Status.ToBadgeColor()">@Model.Status.ToFriendlyLabel()</span>
+        <span class="badge bg-light text-dark border">@Model.Genre</span>
+    </div>
+
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title fw-bold mb-1">@Model.Title</h5>
+        <p class="text-muted small mb-2">by @Model.Author</p>
+
+        <p class="mb-2 text-warning fw-semibold">@Model.Rating.ToStarDisplay()</p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+        {
+            <p class="card-text small text-secondary fst-italic">"@Model.Notes"</p>
+        }
+
+        <!-- Quick Update Form inside Partial View -->
+        <form asp-controller="Home" asp-action="UpdateBook" method="post" class="mt-auto pt-3 border-top">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="row g-2 mb-2">
+                <div class="col-7">
+                    <select name="status" class="form-select form-select-sm">
+                        @foreach (var st in Enum.GetValues<ReadingStatus>())
+                        {
+                            <option value="@st" selected="@(Model.Status == st)">@st.ToFriendlyLabel()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-5">
+                    <select name="rating" class="form-select form-select-sm">
+                        <option value="0" selected="@(Model.Rating == 0)">0 Stars</option>
+                        <option value="1" selected="@(Model.Rating == 1)">1 ★</option>
+                        <option value="2" selected="@(Model.Rating == 2)">2 ★</option>
+                        <option value="3" selected="@(Model.Rating == 3)">3 ★</option>
+                        <option value="4" selected="@(Model.Rating == 4)">4 ★</option>
+                        <option value="5" selected="@(Model.Rating == 5)">5 ★</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-sm btn-outline-primary flex-grow-1">Update</button>
+            </div>
+        </form>
+
+        <form asp-controller="Home" asp-action="DeleteBook" method="post" class="mt-2">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-sm btn-outline-danger w-100">Remove</button>
+        </form>
+    </div>
+</div>

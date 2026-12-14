@@ -1,0 +1,48 @@
+@model BookWishlistMVC.Models.Book
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white">
+        <h6 class="mb-0 fw-bold">+ Add New Book to Wishlist</h6>
+    </div>
+    <div class="card-body">
+        <form asp-controller="Home" asp-action="AddBook" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label fw-semibold"></label>
+                <input asp-for="Title" name="NewBook.Title" class="form-control" placeholder="e.g., Clean Code" />
+                <span asp-validation-for="Title" data-valmsg-for="NewBook.Title" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Author" class="form-label fw-semibold"></label>
+                <input asp-for="Author" name="NewBook.Author" class="form-control" placeholder="e.g., Robert C. Martin" />
+                <span asp-validation-for="Author" data-valmsg-for="NewBook.Author" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-6">
+                    <label asp-for="Genre" class="form-label fw-semibold"></label>
+                    <select asp-for="Genre" name="NewBook.Genre" asp-items="Html.GetEnumSelectList<BookGenre>()" class="form-select"></select>
+                </div>
+                <div class="col-6">
+                    <label asp-for="Status" class="form-label fw-semibold"></label>
+                    <select asp-for="Status" name="NewBook.Status" asp-items="Html.GetEnumSelectList<ReadingStatus>()" class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Rating" class="form-label fw-semibold">Initial Rating (0–5)</label>
+                <input asp-for="Rating" name="NewBook.Rating" type="number" min="0" max="5" class="form-control" />
+                <span asp-validation-for="Rating" data-valmsg-for="NewBook.Rating" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label fw-semibold">Short Note (Optional)</label>
+                <textarea asp-for="Notes" name="NewBook.Notes" class="form-control" rows="2" placeholder="Why do you want to read this?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Add to Wishlist</button>
+        </form>
+    </div>
+</div>

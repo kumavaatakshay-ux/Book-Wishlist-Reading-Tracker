@@ -1,0 +1,116 @@
+@model BookWishlistMVC.Models.BookDashboardViewModel
+@{
+    ViewData["Title"] = "Book Wishlist";
+    var recentActivity = ViewBag.RecentActivity as List<string> ?? new List<string>();
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Summary Stats Row -->
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h4 class="fw-bold mb-0">@Model.TotalCount</h4>
+            <small class="text-muted">Total Books</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h4 class="fw-bold text-warning mb-0">@Model.WantToReadCount</h4>
+            <small class="text-muted">Want to Read</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h4 class="fw-bold text-info mb-0">@Model.ReadingCount</h4>
+            <small class="text-muted">Currently Reading</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h4 class="fw-bold text-success mb-0">@Model.CompletedCount</h4>
+            <small class="text-muted">Completed</small>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Partial View for Adding Books -->
+    <div class="col-lg-4">
+        @await Html.PartialAsync("_AddBookForm", Model.NewBook)
+
+        @if (recentActivity.Any())
+        {
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <small class="fw-bold">Recent Activity Log (activity.log)</small>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var log in recentActivity)
+                    {
+                        <li class="list-group-item small text-muted">@log</li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+
+    <!-- Right Column: Filter Bar + Grid of _BookCard Partial Views -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 p-3 mb-3">
+            <form method="get" asp-action="Index" class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <input type="text" name="search" value="@Model.SearchQuery" class="form-control" placeholder="Search title or author..." />
+                </div>
+                <div class="col-md-4">
+                    <select name="status" class="form-select">
+                        <option value="">All Statuses</option>
+                        @foreach (var st in Enum.GetValues<ReadingStatus>())
+                        {
+                            <option value="@st" selected="@(Model.ActiveStatusFilter == st)">@st.ToFriendlyLabel()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-1">
+                    <button type="submit" class="btn btn-dark flex-grow-1">Filter</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        @if (!Model.Books.Any())
+        {
+            <div class="alert alert-info">No books found matching your filter. Add a book on the left!</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var book in Model.Books)
+                {
+                    <div class="col-md-6">
+                        <!-- Partial View 2: Book Card -->
+                        @await Html.PartialAsync("_BookCard", book)
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
